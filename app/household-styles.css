@@ -1,0 +1,270 @@
+/* household-styles.css — the Puspita budget site.
+   Warm paper, deep green ink, three pillar colours:
+   Sekolah green #1d5c43, Sembako terracotta #c65d33, Tabungan gold #b98a1d.
+   Serif for big numbers, system sans for the rest. No external fonts. */
+
+:root {
+  --paper: #f7f2e8;
+  --card: #fffdf7;
+  --ink: #1e2b22;
+  --muted: #5c6656;
+  --line: #e3d9c4;
+  --sekolah: #1d5c43;
+  --sembako: #c65d33;
+  --rumah: #4a6b8a;
+  --tabungan: #b98a1d;
+  --hidup: #7a5c8e;
+  --over: #b3401f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.site-header {
+  background: #14261c;
+  color: #f7f2e8;
+  padding: 20px 0 0;
+}
+
+.header-inner, .page-wrap, .site-footer p {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.site-brand { margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: 0.01em; }
+.brand-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-right: 8px;
+  border-radius: 999px;
+  color: #fffdf7;
+  font-size: 22px;
+}
+.brand-sekolah { background: var(--sekolah); }
+.brand-sembako { background: var(--sembako); }
+.brand-tabungan { background: var(--tabungan); }
+
+.site-subtitle { margin: 0 0 16px; color: #cfd8c9; font-size: 14px; }
+
+#site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 0;
+}
+.nav-link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px 8px 0 0;
+  color: #dfe7d8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.nav-link:hover { background: #1e3a2c; color: #fff; }
+.nav-active { background: var(--paper); color: var(--ink); }
+
+.page-wrap { padding-top: 18px; padding-bottom: 40px; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 28px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.page-head { margin-bottom: 20px; }
+.kicker {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.lede { margin: 0; max-width: 1130px; font-size: 16px; color: #33402f; }
+h2 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.month-switch { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; }
+.switch-label { font-weight: 700; font-size: 14px; }
+.switch-button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.switch-button.active { background: var(--ink); color: #fffdf7; border-color: var(--ink); }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.kpi-label { margin: 0 0 2px; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-value { margin: 0 0 2px; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 700; }
+.kpi-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+.decision-strip {
+  background: #14261c;
+  color: #f7f2e8;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+.decision-label { margin: 0 0 4px; color: #d9a441; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.decision-text { margin: 0; font-size: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.card-note { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.chart-card { margin-bottom: 16px; }
+.wide-chart { margin-bottom: 16px; }
+.chart-canvas { display: block; width: 100%; }
+.donut-canvas { height: 270px; }
+.bars-canvas { height: 270px; }
+.line-canvas { height: 280px; }
+
+.bills-strip { margin-bottom: 16px; }
+.bill-list { list-style: none; margin: 0; padding: 0; }
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.bill-item:first-child { border-top: 0; }
+.bill-name { font-weight: 600; }
+.bill-due { color: var(--muted); font-size: 14px; }
+.bill-amount { font-family: Georgia, "Times New Roman", serif; font-weight: 700; white-space: nowrap; }
+
+.pillar-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.pillar-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 5px solid;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.pillar-name { margin: 0; font-weight: 700; font-size: 16px; }
+.pillar-english { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+.pillar-amount { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 14px; text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; background: #f1e9d8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.amount-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.over-cell { color: var(--over); font-weight: 700; }
+.pillar-group-row td { background: #f1e9d8; font-weight: 700; border-top: 2px solid var(--line); }
+.pillar-group-total { float: right; font-weight: 600; color: var(--muted); font-size: 14px; }
+.pillar-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: baseline; }
+.total-row td { font-weight: 700; background: #efe6cf; border-top: 2px solid var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+.reconcile-note { color: var(--muted); font-size: 14px; }
+
+.ledger-totals, .goals-summary, .bills-summary { font-weight: 600; margin: 0 0 14px; }
+.ledger-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.ledger-search, .ledger-filter, .ledger-sort, .form-input {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.ledger-search { flex: 1 1 260px; }
+.ledger-date { white-space: nowrap; color: var(--muted); font-size: 14px; }
+.ledger-empty { color: var(--muted); }
+.add-form-card { margin-top: 16px; }
+.add-form { display: grid; grid-template-columns: 150px 1fr 1fr 160px auto; gap: 10px; }
+.form-button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sekolah);
+  color: #fffdf7;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.form-button:hover { background: #174a36; }
+
+.goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.goal-card h2 { font-size: 19px; }
+.goal-amounts { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 700; }
+.goal-bar { height: 14px; background: #ece3cd; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.goal-bar-fill { height: 100%; background: var(--tabungan); border-radius: 999px; }
+.goal-meta { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.goal-move-button { margin-top: 10px; }
+
+.bill-list-full { list-style: none; margin: 0 0 16px; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.bill-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+.bill-row:first-child { border-top: 0; }
+.bill-main { display: flex; flex-direction: column; }
+.bill-status { font-weight: 700; font-size: 14px; }
+.bill-open .bill-status { color: var(--over); }
+.bill-paid .bill-status { color: var(--sekolah); }
+.bill-pay-button { padding: 6px 12px; font-size: 14px; }
+
+.method-card { margin-bottom: 12px; }
+.method-card p { margin: 0; max-width: 760px; }
+
+@media (max-width: 760px) {
+  h1 { font-size: 27px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .chart-row { grid-template-columns: 1fr; }
+  .pillar-strip { grid-template-columns: 1fr 1fr; }
+  .goal-grid { grid-template-columns: 1fr; }
+  .add-form { grid-template-columns: 1fr 1fr; }
+  .donut-canvas, .bars-canvas { height: 280px; }
+  .bill-row { grid-template-columns: 1fr auto; }
+  .header-inner, .page-wrap, .site-footer p { padding-left: 16px; padding-right: 16px; }
+}
