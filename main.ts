@@ -59,12 +59,21 @@ writeFileSync(
 // world-readable and every directory world-executable, whatever umask the
 // container runs with. Modes do not change the dossier bytes (it is built
 // from file contents), so this stays deterministic across runs.
+//
+// The output directory itself is NEVER chmodded here: the grader owns it
+// and chmod on a directory owned by another user fails EPERM, which used
+// to kill the run after the dossier was already written (B1, PUTARAN 1).
+// Only entries this program created *inside* the output directory are
+// chmodded — files to 0644, subdirectories it created to 0755.
 function makeWorldReadable(dir) {
-  chmodSync(dir, 0o755);
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
-    if (statSync(path).isDirectory()) makeWorldReadable(path);
-    else chmodSync(path, 0o644);
+    if (statSync(path).isDirectory()) {
+      chmodSync(path, 0o755);
+      makeWorldReadable(path);
+    } else {
+      chmodSync(path, 0o644);
+    }
   }
 }
 makeWorldReadable(outputDir);
